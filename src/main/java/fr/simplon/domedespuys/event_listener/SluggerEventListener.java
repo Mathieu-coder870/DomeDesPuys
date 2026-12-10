@@ -2,16 +2,13 @@ package fr.simplon.domedespuys.event_listener;
 
 import fr.simplon.domedespuys.entity.SluggerInterface;
 import fr.simplon.domedespuys.utils.Slugger;
-import jakarta.persistence.EntityManagerFactory;
 import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import org.hibernate.event.spi.PreInsertEvent;
 import org.hibernate.event.spi.PreInsertEventListener;
 import org.hibernate.event.spi.PreUpdateEvent;
 import org.hibernate.event.spi.PreUpdateEventListener;
 import org.hibernate.persister.entity.EntityPersister;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
 @Component
 @AllArgsConstructor
@@ -21,19 +18,21 @@ public class SluggerEventListener implements PreInsertEventListener,
 
     @Override
     public boolean onPreInsert(PreInsertEvent event) {
-        Object entity = event.getEntity();
-        if (entity instanceof SluggerInterface intLug) {
-            intLug.setSlug(this.slugger.slugify(intLug.getFields()));
-        }
+//        Object entity = event.getEntity();
+//        if (entity instanceof SluggerInterface intLug) {
+//            intLug.setSlug(this.slugger.slugify(intLug.getFields()));
+//        }
+//        return false;
+        handleSlug(event.getEntity(), event.getState(), event.getPersister());
         return false;
-    }
+   }
 
 
     @Override
     public boolean onPreUpdate(PreUpdateEvent event) {
         handleSlug(event.getEntity(), event.getState(), event.getPersister());
         return false;
-    }
+
     }
 
     private void handleSlug(Object object, Object[] state, EntityPersister persister) {

@@ -16,7 +16,7 @@ import java.io.IOException;
 @AllArgsConstructor
 public class JwtTokenFilter extends OncePerRequestFilter {
 
-    private final JwtService jwtTokenUtil;
+    private final JwtTokenUtil jwtTokenUtil;
     private final IUserService userDetailsService;
 
     @Override

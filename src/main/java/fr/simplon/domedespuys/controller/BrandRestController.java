@@ -24,7 +24,7 @@ public class BrandRestController {
     @GetMapping
     @JsonView(BrandView.BrandListView.class)
     public PageResponse<Brand> getBrandList(Pageable pageable) {
-      return PageResponse.of(branchService.getCollection(pageable));
+      return PageResponse.of(brandService.getCollection(pageable);
 //    }
 
     @GetMapping("/{id}")
